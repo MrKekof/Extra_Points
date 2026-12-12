@@ -49,7 +49,7 @@ public class MazeExplorerListener {
             switch (command) {
                 case "" -> System.out.println("Empty input. Use W, A, S, D to mazeExplorer.move.");
                 case "Q" -> {
-                    System.out.println("Thanks for playing Maze Explorer! Goodbye.");
+                    System.out.println("U r leaving Maze Explorer");
                     return;
                 }
                 case "R" -> {

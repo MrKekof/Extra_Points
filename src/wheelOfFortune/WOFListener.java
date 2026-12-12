@@ -1,6 +1,6 @@
 package wheelOfFortune;
 
-import wheelOfFortune.enums.GuessResult;
+import wheelOfFortune.enums.GuessResultEnums;
 import wheelOfFortune.wheel.WheelEntity;
 import wheelOfFortune.wheel.WheelLogic;
 import wheelOfFortune.wheel.WheelLogicImpl;
@@ -64,7 +64,7 @@ public class WOFListener {
             switch (command){
                 case "" -> System.out.println("Empty input. Enter a letter A-Z or full word (score and attempts unchanged).");
                 case "/Q", "/QUIT" -> {
-                    System.out.println("Thanks for playing Wheel of Fortune! Goodbye.");
+                    System.out.println("U r leaving Wheel Of Fortune");
                     return;
                 }
                 case "/R", "/RESTART" -> {
@@ -86,7 +86,7 @@ public class WOFListener {
 
 
     private boolean handleGuess(String guess) {
-        GuessResult result = wheelLogic.processGuess(guess);
+        GuessResultEnums result = wheelLogic.processGuess(guess);
         return switch (result) {
             case CORRECT_LETTER -> {
                 System.out.println("Correct! Revealed " + wheelEntity.getLastRevealedCount()
@@ -122,20 +122,20 @@ public class WOFListener {
 
     private boolean handleRoundEnd(boolean won) {
         if (won) {
-            System.out.println("Correct! Revealed " + wheelEntity.getLastRevealedCount()
+            System.out.println("Correct!  " + wheelEntity.getLastRevealedCount()
                     + " letter(s) (+" + wheelEntity.getLastPointsEarned() + " points).");
         }
         wheelEntity.printState();
 	
         System.out.println("\n==============================");
         if (won) {
-            System.out.println("   CONGRATULATIONS! YOU WIN!");
+            System.out.println("  YOU WIN!");
         } else {
-            System.out.println("   GAME OVER! OUT OF ATTEMPTS!");
+            System.out.println("     OUT OF ATTEMPTS! GAME OVER!");
         }
-        System.out.println("   Word:        " + wheelEntity.getSecretWord());
-        System.out.println("   Round score: " + wheelEntity.getScore());
-        System.out.println("   Total score: " + wheelEntity.getTotalScore());
+        System.out.println("Word:        " + wheelEntity.getSecretWord());
+        System.out.println("Round score: " + wheelEntity.getScore());
+        System.out.println("Total score: " + wheelEntity.getTotalScore());
         System.out.println("==============================");
 
         System.out.print("\nPlay again? (Y/N): ");

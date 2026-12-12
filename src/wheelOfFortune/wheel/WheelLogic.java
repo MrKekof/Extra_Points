@@ -1,13 +1,13 @@
 package wheelOfFortune.wheel;
 
-import wheelOfFortune.enums.GuessResult;
+import wheelOfFortune.enums.GuessResultEnums;
 
 public interface WheelLogic {
 
-    GuessResult processGuess(String input);
+    GuessResultEnums processGuess(String input);
 
-    GuessResult  guessLetter(char letter);
+    GuessResultEnums guessLetter(char letter);
 
 
-    GuessResult guessWord(String word);
+    GuessResultEnums guessWord(String word);
 }

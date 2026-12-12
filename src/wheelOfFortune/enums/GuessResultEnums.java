@@ -1,7 +1,7 @@
 package wheelOfFortune.enums;
 
-public enum GuessResult {
-    CORRECT_LETTER,
+public enum GuessResultEnums {
+     CORRECT_LETTER,
     WRONG_LETTER,
     WRONG_WORD,
      ALREADY_GUESSED,

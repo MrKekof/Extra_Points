@@ -18,7 +18,7 @@ public class Main {
             System.out.print("Select a game (1/2 or Q): ");
 
             if (!sc.hasNextLine()) {
-                System.out.println("\nInput closed. Goodbye!");
+                System.out.println("\nInput closed. bye!");
                 return;
             }
 
@@ -27,7 +27,7 @@ public class Main {
                 case "1" ->  WOFListener.getInstance(sc).listen();
                 case "2" -> new MazeExplorerListener(sc, new MazeEntity()).listen();
                 case "Q" -> {
-                    System.out.println("Goodbye!");
+                    System.out.println("Byebye!");
                     return;
                 }
                 default -> System.out.println("Invalid option. Please choose 1, 2, or Q.");

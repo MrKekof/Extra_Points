@@ -12,6 +12,7 @@ public class WheelEntity {
     private static final String[] WORDS = buildWordsArray();
 
     private final Random random;
+
     private String secretWord;
     private String hint;
     private boolean[] revealed;
@@ -21,7 +22,7 @@ public class WheelEntity {
     private int remainingAttempts;
     private int score;
     private int totalScore;
-     private int lastRevealedCount;
+      private int lastRevealedCount;
     private int lastPointsEarned;
 
 
