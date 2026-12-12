@@ -21,7 +21,7 @@ public class WOFListener {
     public WOFListener(Scanner sc, WheelEntity wheelEntity, WheelLogic wheelLogic) {
         this.sc = sc;
         this.wheelEntity = wheelEntity;
-        this.wheelLogic = wheelLogic;
+         this.wheelLogic = wheelLogic;
     }
 
     public static WOFListener getInstance() {
@@ -32,14 +32,14 @@ public class WOFListener {
     }
 
     public static WOFListener getInstance(Scanner sc) {
-        if (instance == null) {
+        if (instance == null){
             WheelEntity entity = new WheelEntity();
             instance = new WOFListener(sc, entity, new WheelLogicImpl(entity));
         }
         return instance;
     }
 
-    public void wheelListen() {
+    public void wheelListen (){
         listen();
     }
 
@@ -50,18 +50,18 @@ public class WOFListener {
         printBanner();
         printHelp();
 
-        while (true) {
+        while (true){
             wheelEntity.printState();
             System.out.print("\nGuess (A-Z or full word | /hint, /r-restart, /h-help, /q-quit): ");
             if (!sc.hasNextLine()) {
                 System.out.println("\nInput closed. Goodbye!");
                 return;
             }
-
-            String rawInput = sc.nextLine().trim();
+	
+            String rawInput =  sc.nextLine().trim();
             String command = rawInput.toUpperCase();
 
-            switch (command) {
+            switch (command){
                 case "" -> System.out.println("Empty input. Enter a letter A-Z or full word (score and attempts unchanged).");
                 case "/Q", "/QUIT" -> {
                     System.out.println("Thanks for playing Wheel of Fortune! Goodbye.");
@@ -71,7 +71,7 @@ public class WOFListener {
                     wheelEntity.restartRound();
                     System.out.println("New round started with a new secret word.");
                 }
-                case "/H", "/HELP" -> printHelp();
+                case "/H", "/HELP" ->  printHelp();
                 case "/HINT" -> System.out.println("Hint: " + wheelEntity.getHint());
                 default -> {
                     if (command.startsWith("/")) {
@@ -83,6 +83,7 @@ public class WOFListener {
             }
         }
     }
+
 
     private boolean handleGuess(String guess) {
         GuessResult result = wheelLogic.processGuess(guess);
@@ -114,7 +115,7 @@ public class WOFListener {
                         + "-letter word (score and attempts unchanged).");
                 yield true;
             }
-            case WIN -> handleRoundEnd(true);
+            case WIN ->  handleRoundEnd(true);
             case LOSE -> handleRoundEnd(false);
         };
     }
@@ -125,7 +126,7 @@ public class WOFListener {
                     + " letter(s) (+" + wheelEntity.getLastPointsEarned() + " points).");
         }
         wheelEntity.printState();
-
+	
         System.out.println("\n==============================");
         if (won) {
             System.out.println("   CONGRATULATIONS! YOU WIN!");
@@ -152,6 +153,7 @@ public class WOFListener {
         return false;
     }
 
+
     private void printBanner() {
         System.out.println("==============================");
         System.out.println("       WHEEL OF FORTUNE");
@@ -159,8 +161,8 @@ public class WOFListener {
     }
 
     private void printHelp() {
-        System.out.println("Rules:    Guess the hidden uppercase word (+10 pts per revealed letter, 6 wrong attempts allowed).");
-        System.out.println("Guesses:  Type a single letter (A-Z) or guess the full word at once.");
+        System.out.println("Rules:    +10 pts per revealed letter, 6 wrong attempts allowed");
+        System.out.println("Guesses:  Type a single letter (A-Z) or guess the full word at once");
         System.out.println("Commands: /hint (show clue), /r (restart round), /h (help), /q (quit)");
     }
 }

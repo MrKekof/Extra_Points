@@ -7,7 +7,7 @@ import java.util.Random;
 public class WheelEntity {
 
     public static final int MAX_WRONG_ATTEMPTS = 6;
-    public static final int POINTS_PER_LETTER = 10;
+    public static final int POINTS_PER_LETTER =  10;
 
     private static final String[] WORDS = buildWordsArray();
 
@@ -21,8 +21,9 @@ public class WheelEntity {
     private int remainingAttempts;
     private int score;
     private int totalScore;
-    private int lastRevealedCount;
+     private int lastRevealedCount;
     private int lastPointsEarned;
+
 
     public WheelEntity() {
         this(new Random());
@@ -41,7 +42,7 @@ public class WheelEntity {
     private static String[] buildWordsArray() {
         WheelEnums[] entries = WheelEnums.values();
         String[] result = new String[entries.length];
-        for (int i = 0; i < entries.length; i++) {
+        for (int i = 0; i < entries.length;  i++) {
             result[i] = entries[i].name();
         }
         return result;
@@ -56,7 +57,7 @@ public class WheelEntity {
         if (WORDS.length > 1 && WORDS[index].equals(this.secretWord)) {
             index = (index + 1 + random.nextInt(WORDS.length - 1)) % WORDS.length;
         }
-        initWord(WORDS[index]);
+         initWord(WORDS[index]);
     }
 
     public void restartRound() {
@@ -74,13 +75,13 @@ public class WheelEntity {
         }
         this.secretWord = word.trim().toUpperCase();
         this.hint = resolveHint(this.secretWord);
-        this.revealed = new boolean[this.secretWord.length()];
+        this.revealed =  new boolean[this.secretWord.length()];
         this.guessedLetters = new boolean[26];
         this.wrongWords = new String[MAX_WRONG_ATTEMPTS];
         this.wrongWordsCount = 0;
         this.remainingAttempts = MAX_WRONG_ATTEMPTS;
         this.score = 0;
-        this.lastRevealedCount = 0;
+	    this.lastRevealedCount = 0;
         this.lastPointsEarned = 0;
     }
 
@@ -92,12 +93,12 @@ public class WheelEntity {
         }
     }
 
-    public void printState() {
+    public void printState () {
         System.out.println("\n=== Score: " + score
                 + " | Attempts left: " + remainingAttempts + " / " + MAX_WRONG_ATTEMPTS
                 + " " + buildAttemptsBar()
                 + " | Used: " + getGuessedLettersDisplay() + " ===");
-        System.out.println("Word: " + getMaskedWord());
+        System.out.println("Word: " +  getMaskedWord());
     }
 
     private String buildAttemptsBar() {
@@ -123,7 +124,7 @@ public class WheelEntity {
 
     public String getGuessedLettersDisplay() {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < guessedLetters.length; i++) {
+        for (int i = 0; i < guessedLetters.length; i++){
             if (guessedLetters[i]) {
                 if (!sb.isEmpty()) {
                     sb.append(", ");
@@ -148,7 +149,7 @@ public class WheelEntity {
     }
 
     public void markLetterGuessed(char letter) {
-        guessedLetters[letter - 'A'] = true;
+         guessedLetters[letter - 'A'] = true;
     }
 
     public boolean isWrongWordGuessed(String word) {
@@ -176,6 +177,11 @@ public class WheelEntity {
             this.remainingAttempts--;
         }
     }
+	
+    
+    
+    
+    
 
     public static String[] getWords() {
         return WORDS.clone();

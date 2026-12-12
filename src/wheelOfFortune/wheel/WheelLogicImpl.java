@@ -7,7 +7,7 @@ public class WheelLogicImpl implements WheelLogic {
     private final WheelEntity wheelEntity;
 
     public WheelLogicImpl(WheelEntity wheelEntity) {
-        this.wheelEntity = wheelEntity;
+        this.wheelEntity =  wheelEntity;
     }
 
     @Override
@@ -16,19 +16,20 @@ public class WheelLogicImpl implements WheelLogic {
             return GuessResult.INVALID_INPUT;
         }
         String trimmed = input.trim().toUpperCase();
-        if (trimmed.isEmpty()) {
+        if (trimmed.isEmpty()){
             return GuessResult.INVALID_INPUT;
         }
-        if (trimmed.length() == 1) {
+	    if (trimmed.length() == 1) {
             return guessLetter(trimmed.charAt(0));
         }
         return guessWord(trimmed);
     }
 
+
     @Override
     public GuessResult guessLetter(char letter) {
         char upper = Character.toUpperCase(letter);
-        if (!isAsciiUppercaseLetter(upper)) {
+        if (!isLikeAsciUpCase(upper)) {
             return GuessResult.INVALID_INPUT;
         }
 
@@ -40,15 +41,15 @@ public class WheelLogicImpl implements WheelLogic {
 
         String secretWord = wheelEntity.getSecretWord();
         boolean[] revealed = wheelEntity.getRevealed();
-        int newlyRevealed = 0;
+        int newlyRevealed =  0;
 
         for (int i = 0; i < secretWord.length(); i++) {
             if (secretWord.charAt(i) == upper && !revealed[i]) {
                 revealed[i] = true;
-                newlyRevealed++;
+                 newlyRevealed++;
             }
         }
-
+	
         if (newlyRevealed > 0) {
             int points = newlyRevealed * WheelEntity.POINTS_PER_LETTER;
             wheelEntity.addScore(points);
@@ -72,7 +73,7 @@ public class WheelLogicImpl implements WheelLogic {
         String upper = word.trim().toUpperCase();
         String secretWord = wheelEntity.getSecretWord();
 
-        if (upper.length() != secretWord.length() || !isAllAsciiUppercaseLetters(upper)) {
+        if (upper.length() != secretWord.length() ||  !isAllAsciiUppercaseLetters(upper)) {
             return GuessResult.INVALID_INPUT;
         }
 
@@ -80,7 +81,7 @@ public class WheelLogicImpl implements WheelLogic {
             return GuessResult.ALREADY_GUESSED;
         }
 
-        if (upper.equals(secretWord)) {
+        if (upper.equals(secretWord)){
             boolean[] revealed = wheelEntity.getRevealed();
             int newlyRevealed = 0;
             for (int i = 0; i < revealed.length; i++) {
@@ -103,16 +104,18 @@ public class WheelLogicImpl implements WheelLogic {
         return wheelEntity.getRemainingAttempts() == 0 ? GuessResult.LOSE : GuessResult.WRONG_WORD;
     }
 
-    private boolean isAsciiUppercaseLetter(char ch) {
+
+    private boolean isLikeAsciUpCase(char ch) {
         return ch >= 'A' && ch <= 'Z';
     }
 
     private boolean isAllAsciiUppercaseLetters(String text) {
         for (int i = 0; i < text.length(); i++) {
-            if (!isAsciiUppercaseLetter(text.charAt(i))) {
+            if (!isLikeAsciUpCase(text.charAt(i))) {
                 return false;
             }
         }
-        return !text.isEmpty();
+         return !text.isEmpty();
     }
+
 }
