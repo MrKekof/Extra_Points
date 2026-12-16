@@ -1,5 +1,6 @@
 package wheelOfFortune.enums;
 
+//enum so slovami dlya igry i ih opredeleniyami
 public enum WheelEnums {
 
 
@@ -13,13 +14,15 @@ public enum WheelEnums {
     COMPILER("Tool that translates Java source code into bytecode");
 
 
-    private final String definition;
+    private final String definition;//tekst podskazki
 
+    //constr of enum
     WheelEnums(String definition) {
          this.definition = definition;
     }
 
 
+    //getter for reading the hint
     public String getDefinition() {
         return definition;
     }

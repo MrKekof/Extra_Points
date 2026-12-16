@@ -8,7 +8,7 @@ public enum MoveDefinition {
     S("down"),
     A("left");
 
-    private final String definition;
+    private final String definition;//name of directions
 
     MoveDefinition(String definition) {
         this.definition = definition;

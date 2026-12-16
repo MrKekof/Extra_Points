@@ -8,23 +8,27 @@ import mazeExplorer.move.MoveLogicImpl;
 
 import java.util.Scanner;
 
+//Listener
 public class MazeExplorerListener {
 
     private final Scanner sc;
     private final MazeEntity mazeEntity;
     private final MoveLogic moveLogic;
-    private static MazeExplorerListener instance;
+    private static MazeExplorerListener instance;//dlya singletona
 
+    //constr
     public MazeExplorerListener(Scanner sc, MazeEntity mazeEntity) {
         this(sc, mazeEntity, new MoveLogicImpl(mazeEntity));
     }
 
+    //full constr
     public MazeExplorerListener(Scanner sc, MazeEntity mazeEntity, MoveLogic moveLogic) {
         this.sc = sc;
         this.mazeEntity = mazeEntity;
         this.moveLogic = moveLogic;
     }
 
+    //singleton
     public static MazeExplorerListener getInstance() {
         if (instance == null) {
             MazeEntity mazeEntity = new MazeEntity();
@@ -33,12 +37,13 @@ public class MazeExplorerListener {
         return instance;
     }
 
+    //listener of  maze explorer
     public void listen() {
         printBanner();
         printHelp();
 
         while (true) {
-            mazeEntity.printMaze();
+            mazeEntity.printMaze();//risuem kartu
             System.out.print("\nMove (W/A/S/D, R-restart, H-help, Q-quit): ");
             if (!sc.hasNextLine()) {
                 System.out.println("\nInput closed. Goodbye!");
@@ -53,6 +58,7 @@ public class MazeExplorerListener {
                     return;
                 }
                 case "R" -> {
+                    //restarts lvl
                     mazeEntity.restartLevel();
                     System.out.println("Level " + mazeEntity.getLevelNumber() + " restarted.");
                 }
@@ -66,8 +72,10 @@ public class MazeExplorerListener {
         }
     }
 
+    //handling if input WASD
     private boolean handleMove(String command) {
         try {
+            //taking val of enums if its bred throw exception
             MoveDefinition definitionEnum = MoveDefinition.valueOf(command);
             MoveResult result = switch (definitionEnum) {
                 case W -> moveLogic.up();
@@ -76,9 +84,11 @@ public class MazeExplorerListener {
                 case A -> moveLogic.left();
             };
 
+            // switch that returns true or false and takes in val of enums
             return switch (result) {
                 case MOVED -> {
                     System.out.println("Moved " + definitionEnum.getDefinition() + ".");
+
                     yield true;
                 }
                 case BLOCKED -> {
@@ -93,17 +103,20 @@ public class MazeExplorerListener {
         }
     }
 
+    //asks if P reached E
     private boolean handleLevelComplete() {
         mazeEntity.printMaze();
         System.out.println("\nLevel " + mazeEntity.getLevelNumber()
                 + " completed in " + mazeEntity.getSteps() + " steps!");
 
+        //if thereis next lvl
         if (mazeEntity.hasNextLevel()) {
             mazeEntity.nextLevel();
             System.out.println("Advancing to Level " + mazeEntity.getLevelNumber() + "...");
             return true;
         }
 
+        //if it was last lvl
         System.out.println("\n==============================");
         System.out.println("   CONGRATULATIONS! YOU WIN!");
         System.out.println("   Total steps: " + mazeEntity.getTotalSteps());
@@ -115,6 +128,7 @@ public class MazeExplorerListener {
         }
 
         String answer = sc.nextLine().trim().toUpperCase();
+        //if Y resetin game
         if ("Y".equals(answer) || "YES".equals(answer)) {
             mazeEntity.resetGame();
             System.out.println("Starting a new game...");
@@ -124,12 +138,14 @@ public class MazeExplorerListener {
         return false;
     }
 
+    //banner of game
     private void printBanner() {
         System.out.println("==============================");
         System.out.println("        MAZE EXPLORER");
         System.out.println("==============================");
     }
 
+    //basic help
     private void printHelp() {
         System.out.println("Legend:   P - Player | E - Exit | # - Wall | ' ' - Path");
         System.out.println("Controls: W (up), A (left), S (down), D (right)");
