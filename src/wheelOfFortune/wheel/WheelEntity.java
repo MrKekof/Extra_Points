@@ -13,17 +13,17 @@ public class WheelEntity {
 
     private final Random random;
 
-    private String secretWord;//zagadannoe slovo
-    private String hint;//podskazka
-    private boolean[] revealed;//kakie pozicii uje otkryty
-    private boolean[] guessedLetters;//massiv na 26 bukv kakie uje nazyvali
-    private String[] wrongWords;//nevernye slova kotorye uje probovali
-    private int wrongWordsCount;//s4et4ik nevernyh slov
-    private int remainingAttempts;//skolko popytok ostalos
-    private int score;//o4ki za tekushiy raund
-    private int totalScore;//obshiy s4et za vse raundy
-    private int lastRevealedCount;//skolko bukv otkryli za posledniy hod
-    private int lastPointsEarned;//skolko o4kov dali za posledniy hod
+    private String secretWord;//загаданное слово
+    private String hint;//подсказка
+    private boolean[] revealed;//какие позиции уже открыты
+    private boolean[] guessedLetters;//массив на названые 26 букв
+    private String[] wrongWords;//массив неверных попыток угадывания
+    private int wrongWordsCount;//counter
+    private int remainingAttempts;
+    private int score;
+    private int totalScore;
+    private int lastRevealedCount;//howManny letters were opened from last try
+    private int lastPointsEarned;//howMany points were given
 
 
     //default constr
@@ -31,16 +31,10 @@ public class WheelEntity {
         this(new Random());
     }
 
-    //constr s randomom
+    //constr
     public WheelEntity(Random random) {
         this.random = random;
         initRandomWord();
-    }
-
-    //constr dlya konkretnogo slova (udobno dlya testov)
-    public WheelEntity(String fixedWord) {
-        this.random = new Random();
-        initWord(fixedWord);
     }
 
 
@@ -64,7 +58,7 @@ public class WheelEntity {
     private void initRandomWord() {
         int index = random.nextInt(WORDS.length);
         if (WORDS.length > 1 && WORDS[index].equals(this.secretWord)) {
-            //sdvig indeksa po krugu 4toby slovo ne povtoryalos podryad
+
             index = (index + 1 + random.nextInt(WORDS.length - 1)) % WORDS.length;
         }
         initWord(WORDS[index]);
@@ -74,11 +68,6 @@ public class WheelEntity {
     public void restartRound() {
         this.totalScore -= this.score;//ubiraet zarabotannye o4ki
         initRandomWord();//vyzyzvaet privatnyi method
-    }
-
-    //public obertka dlya zagruzki svoego slova
-    public void loadWord(String word) {
-        initWord(word);
     }
 
 
@@ -209,7 +198,7 @@ public class WheelEntity {
     //getters and setters
 
     public static String[] getWords() {
-        return WORDS.clone();//vozvrawaet kopiyu massiva
+        return WORDS.clone();
     }
 
     public String getSecretWord() {

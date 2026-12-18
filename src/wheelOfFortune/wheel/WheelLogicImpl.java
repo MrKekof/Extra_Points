@@ -5,7 +5,7 @@ import wheelOfFortune.enums.GuessResultEnums;
 //realisation of businnes logic
 public class WheelLogicImpl implements WheelLogic {
 
-    private final WheelEntity wheelEntity;//ssylka na sostoyanie igry
+    private final WheelEntity wheelEntity;
 
     public WheelLogicImpl(WheelEntity wheelEntity) {
         this.wheelEntity =  wheelEntity;
@@ -99,11 +99,11 @@ public class WheelLogicImpl implements WheelLogic {
             return GuessResultEnums.ALREADY_GUESSED;
         }
 
-        //esli ugadal vse slovo srazu
+        //if guessed full word
         if (upper.equals(secretWord)){
             boolean[] revealed = wheelEntity.getRevealed();
             int newlyRevealed = 0;
-            //otkryvaem ostavshiesya zakrytye bukvy 4toby na4islit za nih o4ki
+          //opens ramaining letter
             for (int i = 0; i < revealed.length; i++) {
                 if (!revealed[i]) {
                     revealed[i] = true;
@@ -117,7 +117,7 @@ public class WheelLogicImpl implements WheelLogic {
             return GuessResultEnums.WIN;
         }
 
-        //esli ne ugadal - sohranyaem nevernoe slovo i minus jizn
+        //if didnt guessed sets wrong word and decrements life
         wheelEntity.recordWrongWord(upper);
         wheelEntity.decrementAttempts();
         wheelEntity.setLastRevealedCount(0);
@@ -126,12 +126,12 @@ public class WheelLogicImpl implements WheelLogic {
     }
 
 
-    //returns true esli simvol NE angliyskaya zaglavnaya bukva
+    //returns true if symbol not english letter
     private boolean isLikeASCIUpCase(char ch) {
         return ch < 'A' || ch > 'Z';
     }
 
-    //proveryaet 4to vsya stroka sostoit tolko iz A-Z
+    //checks if all rows from a to z
     private boolean isAllAsciiUppercaseLetters(String text) {
         for (int i = 0; i < text.length(); i++) {
             if (isLikeASCIUpCase(text.charAt(i))) {

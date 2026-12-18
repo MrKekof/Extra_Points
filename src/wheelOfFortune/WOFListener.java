@@ -34,7 +34,7 @@ public class WOFListener {
         return instance;
     }
 
-    //singleton s obshim scannerom (sohranyaet totalScore mejdu vyhodami v menu)
+    // singleton with general scanner
     public static WOFListener getInstance(Scanner sc) {
         if (instance == null){
             WheelEntity entity = new WheelEntity();
@@ -43,10 +43,6 @@ public class WOFListener {
         return instance;
     }
 
-    //obertka to start listening
-    public void wheelListen (){
-        listen();
-    }
 
     //main game loop
     public void listen() {
@@ -58,7 +54,7 @@ public class WOFListener {
         printHelp();
 
         while (true){
-            wheelEntity.printState();//pe4ataem o4ki i masku slova
+            wheelEntity.printState();//prints current state(points and secretWord)
             System.out.print("\nGuess (A-Z or full word | /hint, /r-restart, /h-help, /q-quit): ");
             if (!sc.hasNextLine()) {
                 System.out.println("\nInput closed. Goodbye!");
@@ -70,15 +66,16 @@ public class WOFListener {
 
             //listening to user input
             switch (command){
-                case "" -> System.out.println("Empty input. Enter a letter A-Z or full word (score and attempts unchanged).");
+                case "" -> System.out.println("Empty input. Enter a letter" +
+                        " A-Z or full word");
 
                 case "/Q", "/QUIT" -> {
                     System.out.println("U r leaving Wheel Of Fortune");
                     return;
                 }
                 case "/R", "/RESTART" -> {
-                    wheelEntity.restartRound();//sbros tekushego raunda
-                    System.out.println("New round started with a new secret word.");
+                    wheelEntity.restartRound();
+                    System.out.println("New round started with a new secret word");
                 }
                 case "/H", "/HELP" ->
                         printHelp();
@@ -87,9 +84,9 @@ public class WOFListener {
                         System.out.println("Hint: " + wheelEntity.getHint());
                 default -> {
                     if (command.startsWith("/")) {
-                        System.out.println("Unknown command. Available commands: /hint, /r, /h, /q.");
+                        System.out.println("Unknown command. Available commands: /hint, /r, /h, /q");
                     } else if (!handleGuess(command)) {
-                        return;//esli igrok vybral N posle konca raunda vyhodim v menu
+                        return;
                     }
                 }
             }
@@ -133,7 +130,7 @@ public class WOFListener {
         };
     }
 
-    //vyvodit itogi raunda i sprawivaet igrat li eshe
+    //prints if user won
     private boolean handleRoundEnd(boolean won) {
         if (won) {
             System.out.println("Correct!  " + wheelEntity.getLastRevealedCount()
@@ -169,7 +166,7 @@ public class WOFListener {
     }
 
 
-    //pe4ataet zagolovok
+
     private void printBanner() {
         System.out.println("==============================");
         System.out.println("       WHEEL OF FORTUNE");
